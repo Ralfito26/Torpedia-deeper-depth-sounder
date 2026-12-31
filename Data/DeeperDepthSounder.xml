@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org">
+    <Texture Id="DeeperDepthUnit_Dif" Path="Textures/DeeperDepthUnit.png" />
+    <Texture Id="DeeperDepthTransducer_Dif" Path="Textures/DeeperDepthTransducer.png" />
+
+    <DeeperDepthUnit Id="DeeperDepth.Unit" Tier="2" Category="Device">
+        <Exclude Rule="Block" />
+        <Exclude Rule="Devices" />
+        <Exclude Rule="Furniture" />
+        <BasePowerUsage Value="2" />
+        <DisplayName Value="Deeper Depth Console" />
+        <PrefabSummary>Acoustic echo-sounder bridge console. Requires a Keel Transducer mounted beneath the hull. Adds the Seabed Clearance analog gauge (100m - 1000m ranges).</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" PivotX="0.5" PivotY="0.5" SizeX="1" SizeY="1" Layer="Devices" Order="0">
+            <TextureRef Id="DeeperDepthUnit_Dif" />
+        </Sprite>
+        <PowerLights>
+            <Red X="-0.285" Y="0.335" />
+            <Green X="-0.155" Y="0.335" />
+        </PowerLights>
+        <PhysicsProperties Mass="1" Displacement="1" />
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0" />
+                <Size X="1" Y="1" />
+            </BoxCollider>
+        </Colliders>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Wire" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Flammability CanBurn="false" />
+        <InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </DeeperDepthUnit>
+
+    <DeeperDepthTransducer Id="DeeperDepth.Transducer" Tier="2" Category="Device" NoPowerDraw="true" WorksInWater="true">
+        <Exclude Rule="Devices" />
+        <Exclude Rule="Wall" />
+        <Placement Rule="UseBlocked" />
+        <GridRules>
+            <Require x="0" y="0" Flag="Outside" />
+            <Require x="0" y="1" Flag="Hull" />
+        </GridRules>
+        <DisplayName Value="Keel Depth Transducer" />
+        <PrefabSummary>Downward-facing ultrasonic keel transducer. Must be mounted directly underneath the keel of the submarine hull to measure exact distance to the seabed below.</PrefabSummary>
+        <Sprite W="512" H="512" PixelsPerUnit="512" PivotX="0.5" PivotY="0.5" SizeX="1" SizeY="1" Layer="Devices" Order="1">
+            <TextureRef Id="DeeperDepthTransducer_Dif" />
+        </Sprite>
+        <PhysicsProperties Mass="0.8" Displacement="0.5" />
+        <Colliders>
+            <BoxCollider IsTrigger="true">
+                <Offset X="0" Y="0" />
+                <Size X="1" Y="1" />
+            </BoxCollider>
+        </Colliders>
+        <ResourceRequirement Quantity="3"><ThingRef Id="Steel" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="SteelScrews" /></ResourceRequirement>
+        <ResourceRequirement Quantity="1"><ThingRef Id="Electronics" /></ResourceRequirement>
+        <ResourceRequirement Quantity="2"><ThingRef Id="Wire" /></ResourceRequirement>
+        <SalvageLootTableRef Id="SalvageIronCopper" />
+        <Flammability CanBurn="false" />
+        <InteractCells><Cell X="0" Y="0" /></InteractCells>
+    </DeeperDepthTransducer>
+</Defs>

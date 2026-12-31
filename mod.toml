@@ -1,0 +1,12 @@
+id = "deeper-depth-sounder"
+name = "Deeper Depth Sounder"
+version = "1.0.0"
+author = "Ralfito (with Google Gemini & Banana ;)"
+description = "Adds a Keel Echo Sounder console and hull-mounted transducer with an analog cockpit gauge (switchable 100m, 200m, 500m, 1000m ranges)."
+dll = "DeeperDepthSounder.dll"
+assets = [
+    "Data/DeeperDepthSounder.xml"
+]
+
+[torpediaml]
+required_version = "0.6.0"
