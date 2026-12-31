@@ -1,0 +1,19 @@
+# Build & Compiler Artefakte
+[Bb]in/
+[Oo]bj/
+*.pdb
+*.deps.json
+
+# Lokale Spiel-Referenzen (nicht hochladen)
+Refs/
+**/Refs/
+
+# IDE & Editor
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS-Dateien
+.DS_Store
+Thumbs.db
